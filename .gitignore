@@ -1,0 +1,25 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*_credentials*
+credentials.json
+secrets/
+
+# Local application data
+.n8n/
+node_modules/
+.venv/
+venv/
+__pycache__/
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+
+# Local exports and backups
+*.bak
+*.backup
