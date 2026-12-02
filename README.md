@@ -59,7 +59,7 @@ See docs/architecture.md, docs/implementation-and-testing.md, and n8n/README.md.
 Full Windows Sysmon ingestion has not been confirmed. Splunk integration is planned and is not represented as completed. Jira ticket creation is a planned extension to the current n8n workflow.
 
 ## Author
-Student: [Your Name]
+Name: DHARSHAAN M
 Programme: B.E. Cyber Security
 Institution: SRM Valliammai Engineering College
 Project type: Personal technical project / portfolio
