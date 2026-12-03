@@ -1,24 +1,24 @@
 # Home SOC Automation Lab
 
-A practical home Security Operations Centre (SOC) lab demonstrating endpoint monitoring, security-alert handling, AI-assisted alert summarisation, and workflow automation.
+A practical home Security Operations Centre (SOC) lab demonstrating endpoint monitoring, security-alert handling, AI-assisted alert summarisation, and automated notification and incident tracking.
 
 ## Components
 - VMware Workstation: virtualised lab environment.
 - Wazuh Manager: central endpoint monitoring and alert generation.
 - Wazuh Agent on Ubuntu: forwards configured endpoint events.
 - n8n: receives selected alert data and orchestrates automation.
-- OpenRouter-connected AI Agent: prepares a readable alert summary.
+- OpenRouter-connected AI Agent: prepares a readable alert investigation summary.
 - Telegram Bot: sends analyst notifications.
-- Jira Cloud: incident tracking in the **SOC ANALYST** project (key: `KAN`).
+- Jira Cloud: tracks incidents in the **SOC ANALYST** project (key: `KAN`).
 
-## Intended workflow
-1. Generate controlled authentication-failure activity on the Ubuntu endpoint.
+## Workflow
+1. Generate controlled security-event activity on the Ubuntu endpoint.
 2. The Wazuh Agent forwards configured events to the Wazuh Manager.
 3. Wazuh evaluates the event and generates an alert.
 4. Selected alert data is sent to an n8n webhook.
 5. The AI workflow processes the alert context through OpenRouter.
-6. n8n sends a Telegram notification.
-7. n8n creates a Jira issue in project `KAN` for tracking and investigation.
+6. n8n sends an AI-assisted alert notification to Telegram.
+7. n8n creates Jira issues in project `KAN` for tracking and investigation.
 
 ## Implementation status
 | Component | Status |
@@ -27,17 +27,23 @@ A practical home Security Operations Centre (SOC) lab demonstrating endpoint mon
 | Ubuntu Wazuh Agent enrollment and communication | Implemented |
 | Controlled Linux authentication-failure alert | Tested |
 | Wazuh alert to n8n webhook | Tested |
-| OpenRouter AI alert summarisation | Previously demonstrated; current executions are blocked by an OpenRouter payment/token-limit error |
-| Telegram notification | Previously demonstrated end to end; current workflow execution is not presently confirmed |
+| OpenRouter AI alert analysis | Successful n8n executions observed after resolving the earlier limit error |
+| Telegram notification | Received; screenshot shows AI-generated investigation details |
 | Jira Cloud site/project setup | Configured |
-| Jira API token | Created and stored outside this repository |
-| Jira test issue creation | Tested: issue KAN-5 was created |
-| AI Investigation text in Jira issue | Not verified; KAN-5 had a blank AI Investigation field |
-| Full current Wazuh → AI → Telegram → Jira execution | Not yet verified |
+| Jira issue creation | Successful; Jira list shows generated issues KAN-36 onward |
+| Current n8n workflow executions | Multiple successful executions observed (including execution IDs 1911–1921) |
+| Jira issue description/AI field population | Needs an individual issue content check; list view alone does not verify every field |
+| Duplicate alert/ticket control | Needs improvement; the Jira list shows many issues created within a short time |
 | Windows Sysmon event ingestion into Wazuh | Not yet verified; future work |
 | Splunk integration | Planned; not claimed as implemented |
 
-**Current blocker:** Recent n8n executions fail at the OpenRouter AI Agent because the selected key/workspace token limit cannot cover the requested maximum output (131072 requested; 91374 affordable). The lower-cost `google/gemini-2.5-flash-lite` model was selected as a proposed alternative, but successful execution has not yet been confirmed.
+## Validation evidence
+On 3 December 2026, the user provided screenshots showing:
+- Successful n8n executions for the `WAZUH AI SOC ALERT` workflow.
+- A Telegram message containing an AI-generated AppArmor/systemd-detect alert investigation summary.
+- Jira issues KAN-36 through KAN-53 visible in the SOC ANALYST project list.
+
+This confirms that the workflow is now executing successfully and that Telegram and Jira outputs are being produced. The Jira list also shows many issues created close together, so alert deduplication/rate control is an important next improvement. The screenshots do not independently verify the detailed description fields of every Jira issue.
 
 ## Repository structure
 - `docs/`: architecture, implementation notes, testing, and Jira integration.
@@ -49,10 +55,10 @@ A practical home Security Operations Centre (SOC) lab demonstrating endpoint mon
 2. Install and enroll a Wazuh Agent on an Ubuntu endpoint.
 3. Verify agent connectivity and confirm endpoint events appear in Wazuh.
 4. Configure an n8n webhook to receive selected Wazuh alert data.
-5. Add an AI step using an OpenRouter credential stored securely in n8n; set a token limit appropriate to the account.
+5. Add an AI step using an OpenRouter credential stored securely in n8n.
 6. Add a Telegram notification step using credentials stored securely in n8n.
 7. Add a Jira Cloud create-issue step using n8n credentials and project key `KAN`.
-8. Test with controlled authentication-failure activity on a system you own.
+8. Test with controlled security activity on a system you own, then confirm both downstream notifications and issue creation.
 
 See [architecture](docs/architecture.md), [implementation and testing](docs/implementation-and-testing.md), [Jira integration](docs/jira-integration.md), and [n8n notes](n8n/README.md).
 
@@ -63,8 +69,8 @@ See [architecture](docs/architecture.md), [implementation and testing](docs/impl
 - Do not publish real internal IP addresses, hostnames, usernames, or screenshots containing sensitive details.
 - Run security tests only on systems you own or have explicit permission to assess.
 
-## Future work and limitations
-Full Windows Sysmon ingestion has not been confirmed. Splunk integration is planned and is not represented as completed. Jira issue creation has been tested with a sample issue, but the AI Investigation field mapping and a fresh full end-to-end workflow run still need validation. Add deduplication, retries, and an error path before treating the workflow as operational.
+## Future work
+Priorities include Jira issue deduplication/rate limiting, verifying the detailed Jira issue description fields, adding retries and error handling, and collecting redacted evidence. Full Windows Sysmon ingestion has not been confirmed. Splunk integration is planned and is not represented as completed.
 
 ## Author
 Name: DHARSHAAN M  
